@@ -1,0 +1,492 @@
+GitHub_20261229.html
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景川工作坊 KEISEN LIN LAB | 電気・風・音・エネルギー工房</title>
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --card-bg: #161a22;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-gold: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --border-color: #272f3d;
+            --rainbow-grad: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #06b6d4, #6366f1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 15px 25px 15px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .rainbow-line {
+            height: 4px;
+            width: 100%;
+            background: var(--rainbow-grad);
+            border-radius: 2px;
+            margin-bottom: 25px;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .logo-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .logo-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .tagline-jp {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .tagline-slogan {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .patent-banner {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 14px;
+            background-color: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .class-badge {
+            display: inline-block;
+            background-color: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .feature-item {
+            margin-bottom: 15px;
+            padding-left: 12px;
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .feature-detail {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+
+        /* 專利與升級宣告特別框 */
+        .story-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .story-title {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .story-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* 19張相片輪播展示區與浮水印設定 */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 15px;
+            background-color: #000;
+        }
+
+        .slide-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide-img.active {
+            opacity: 1;
+        }
+
+        .watermark-overlay {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 10;
+            letter-spacing: 1px;
+        }
+
+        .brand-philosophy {
+            background: linear-gradient(180deg, rgba(22,26,34,0) 0%, rgba(22,26,34,1) 100%);
+            border-top: 1px solid var(--border-color);
+            padding: 25px 15px;
+            margin-top: 35px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .philosophy-title {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .philosophy-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .licensing-box {
+            background-color: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .licensing-title {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .licensing-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .contact-box {
+            background-color: #000000;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .contact-email {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .ip-notice {
+            font-size: 0.75rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="rainbow-line"></div>
+        <div class="logo-container">
+            <img src="logo.jpg" alt="KEISEN 景川工作坊 Logo" class="logo-img">
+        </div>
+        <div class="logo-title">KEISEN</div>
+        <div class="logo-subtitle">景川工作坊 KEISEN LIN LAB</div>
+        <div class="tagline-jp">電気・風・音・エネルギー工房</div>
+        <div class="tagline-slogan">未來をつくる、小さな技術。</div>
+
+        <div class="patent-banner">
+            ✓ 台灣新型專利獲證：TW M690168 U（發明專利申請中）
+        </div>
+        
+        <div class="categories">
+            <span>RESEARCH</span> • 
+            <span>ENGINEERING</span> • 
+            <span>EDUCATION</span>
+        </div>
+    </header>
+
+    <div class="section-card">
+        <span class="class-badge">CLASS 41</span>
+        <h2 class="section-title">專利技術解說、日語文法培訓與實地考察導覽</h2>
+        <p class="section-desc">基於台日技術營業十五年以上的實戰歷練，結合深厚紮實的日文文法教學實力。我們致力於提供兼具國際工程思維與豐富日文文法解析經驗的專業教育培訓與實地技術研討服務。</p>
+        
+        <div class="feature-item">
+            <div class="feature-title">① 日語文法解析與技術溝通指導</div>
+            <div class="feature-detail">基於日文文法教學的豐富經驗，為專業人士剖析結構與邏輯，專注於培訓技術人員的日語溝通應對能力，精準對接台日高階技術交流（非一般商業翻譯服務）。</div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">② FAE 級專利原型機解說與實地技術研討</div>
+            <div class="feature-detail">由曾任日本 FAE 的資深工程師親自接待並執行解說；安排交通接送至工作室附屬之會議室，現場結合創辦人 Keisen Lin 已取得中華民國台灣新型專利（<strong>TW M690168 U</strong>，同日已提出台灣發明專利申請）的原型機進行實物解說，進行深度的技術交流與研討。</div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">③ 法規合法性與收費定性</div>
+            <div class="feature-detail">依規全面開立專利技術解說、專業講師費或技術參訪導覽費，核心價值聚焦於教育培訓與技術交流，符合第41類官方規範。</div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <span class="class-badge">CLASS 42</span>
+        <h2 class="section-title">流體感知架構與嵌入式系統研發 | 無感測器多輸出閉環控制</h2>
+        <p class="section-desc">承襲日本嚴謹的工程開發思維（FAE 實務驗證），專注於非接觸式流體感知架構、動態時間差分演算與高穩定度韌體設計（搭載 W-Brain 雙迴路核心架構：A腦聲學動能驅動與 B腦回收綠能智慧調度）。本核心技術已獲准<strong>中華民國台灣新型專利第 TW M690168 U 號</strong>（公告日：2026年11月21日），並於同日（2026年9月11日）提出台灣發明專利申請，目前處於國際優先權期間內。</p>
+        
+        <div class="feature-item">
+            <div class="feature-title">① 非接觸式流體動能狀態感知研究</div>
+            <div class="feature-detail">開發「可視化流體狀態」核心演算模型。直接利用馬達／旋轉體本身作為旋轉回授元件，免除繁複實體感測器束縛，將流體物理動態即時轉化為精準的數位視覺化數據與共感表現。</div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">② 動態時間差分與歷史緩衝防呆韌體</div>
+            <div class="feature-detail">導入 History Buffer（歷史資料緩衝器）與延遲重播模組，結合動態差分比對技術與 W-Brain 雙迴路架構（A腦動能驅動與 B腦回收綠能之超級電容動態調度），實現具備異常安全停止、雜訊濾除與穩定微電網調度的嵌入式控制韌體邏輯。</div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">③ 跨產業軟體架構與八大潛在應用領域</div>
+            <div class="feature-detail">
+                依已公告之專利說明書，本架構具備高度模組化與跨領域擴展潛力，針對全球關鍵工業與前瞻科技領域涵蓋以下八大核心場景：
+                <br><br>
+                • <strong>生技醫療</strong>：微量精準給藥與無菌隔離流體監測。<br>
+                • <strong>呼吸醫療</strong>：耐高濕度之無感智慧呼吸檢測系統。<br>
+                • <strong>無人載具</strong>：旋翼動態風壓感知與即時姿態補償。<br>
+                • <strong>智慧空調 (HVAC)</strong>：全屋環境流體阻力自適應調節。<br>
+                • <strong>工業廠務</strong>：本質安全防爆型管道洩漏與微壓差告警。<br>
+                • <strong>車載新能源</strong>：電池散熱通道之風阻預警與自我診斷。<br>
+                • <strong>綠能風電</strong>：微型發電機自體追風優化與無風向計控制。<br>
+                • <strong>精密農業</strong>：微氣候循環扇聯動與低速流體微擾感測。
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <span class="class-badge">CLASS 40</span>
+        <h2 class="section-title">硬體組裝與客製化加工服務 | 實體載體與 PoC 實證</h2>
+        <p class="section-desc">提供實體電子硬體與模型組裝服務，將前端的軟體架構與感知概念，轉化為具備展示與教學效益的實體控制系統與微縮場景載體。</p>
+        
+        <div class="feature-item">
+            <div class="feature-title">① 系統組件與模型配置</div>
+            <div class="feature-detail">依客戶指定之規格與需求，從事通用電子系統組件、展示模型及相關模擬場景之組裝與配置。</div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">② 電子電路與硬體連接處理</div>
+            <div class="feature-detail">針對電路模組與控制單元進行基礎銲接與線路連接處理，確保系統實體組裝之穩定運作。</div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-title">③ 車庫精神與實體微縮模型 PoC 展示</div>
+            <div class="feature-detail">
+                傳承自力造物的工程師浪漫，工作室備有結合燈光控制與精密配置的實作微縮場景，具體展現前端軟硬體整合的實體化實踐能力。
+                
+                <!-- 25年專利與最新 PoC 升級宣告故事區 -->
+                <div class="story-box">
+                    <div class="story-title">🚂 專利傳承與無音效晶片 PoC 實證突破</div>
+                    <div class="story-text">
+                        回顧 25 年前，台灣第一個鐵道模型自動控制裝置的新型專利（公告號第 516456 號）即為創辦人親自申請。如今不僅成功取得全新架構專利 <strong>TW M690168 U</strong>，更進一步在 Arduino 控制平台上完成多項概念實證（PoC）：<br><br>
+                        • <strong>純物理模擬音效（無音效晶片、無喇叭）</strong>：完全不使用任何音效晶片或喇叭，純粹以 Arduino PWM 信號直接驅動 DC 馬達共振，模擬三相交流 VVVF 變頻變壓聲浪。<br>
+                        • <strong>雙 PWM 多工複用</strong>：原需三隻腳位的聲學馬達，現僅用兩隻 PWM 腳位即同時實現「模擬大型重機進氣流量差分可視化」與「發聲同時將電能回收至超級電容儲存（適合學生教材）」，並保留第三隻 PWM 腳位供未來擴充。<br>
+                        • <strong>極低速控制與自動補償規劃</strong>：支援兩站或多站間來回自動運轉與加減速；未來拉長軌道並增設感測器後，開啟自動補償即可修正馬達誤差，實現精準停靠月台。
+                    </div>
+                </div>
+
+                <!-- 19張相片輪播展示區（內建防右鍵、防拖曳與動態浮水印） -->
+                <div class="slideshow-container" oncontextmenu="return false;" ondragstart="return false;">
+                    <img src="photo1.jpg" alt="微縮場景 01" class="slide-img active">
+                    <img src="photo2.jpg" alt="微縮場景 02" class="slide-img">
+                    <img src="photo3.jpg" alt="微縮場景 03" class="slide-img">
+                    <img src="photo4.jpg" alt="微縮場景 04" class="slide-img">
+                    <img src="photo5.jpg" alt="微縮場景 05" class="slide-img">
+                    <img src="photo6.jpg" alt="微縮場景 06" class="slide-img">
+                    <img src="photo7.jpg" alt="微縮場景 07" class="slide-img">
+                    <img src="photo8.jpg" alt="微縮場景 08" class="slide-img">
+                    <img src="photo9.jpg" alt="微縮場景 09" class="slide-img">
+                    <img src="photo10.jpg" alt="微縮場景 10" class="slide-img">
+                    <img src="photo11.jpg" alt="微縮場景 11" class="slide-img">
+                    <img src="photo12.jpg" alt="微縮場景 12" class="slide-img">
+                    <img src="photo13.jpg" alt="微縮場景 13" class="slide-img">
+                    <img src="photo14.jpg" alt="微縮場景 14" class="slide-img">
+                    <img src="photo15.jpg" alt="微縮場景 15" class="slide-img">
+                    <img src="photo16.jpg" alt="微縮場景 16" class="slide-img">
+                    <img src="photo17.jpg" alt="微縮場景 17" class="slide-img">
+                    <img src="photo18.jpg" alt="微縮場景 18" class="slide-img">
+                    <img src="photo19.jpg" alt="微縮場景 19" class="slide-img">
+                    
+                    <div class="watermark-overlay">KEISEN LIN LAB</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="brand-philosophy">
+        <div class="philosophy-title">景川工作坊的品牌堅持與合作聲明</div>
+        <p class="philosophy-text">
+            我們深信，真正的科技應與環境、文化共鳴。不論是專注於軟硬體研發，還是結合日本 FAE 經驗與札實日文文法的專業教育導覽，景川工作坊皆提供符合智慧財產權與國家法規的高標準服務。
+        </p>
+
+        <div class="licensing-box">
+            <div class="licensing-title">💡 戰略合作與技術授權聲明</div>
+            <div class="licensing-text">
+                本核心控制架構已獲准<strong>中華民國台灣新型專利第 TW M690168 U 號</strong>（公告日：2026年11月21日），同日（2026年9月11日）已提出台灣發明專利申請，並正值國際優先權期間內（規劃延伸日本等海外佈局）。為加速前瞻技術的產業化落地，歡迎具前瞻視野的產業夥伴洽談共同驗證、技術授權或用途開發。<br>
+                <em>※本網頁內容僅節錄自已公告之公開說明書與基礎 PoC 概念展示，不包含未公開之原始碼或機密技術細節。</em>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            ✉️ <a href="mailto:keisenlinlab@gmail.com" class="contact-email">keisenlinlab@gmail.com</a>
+        </div>
+
+        <div class="ip-notice">
+            © 2026 KEISEN LIN LAB. ALL RIGHTS RESERVED.<br>
+            Patent TW M690168 U | 景川工作坊 專利與商標聯合防護
+        </div>
+    </div>
+
+    <!-- 自動輪播控制 JavaScript -->
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slideshow-container .slide-img');
+        const totalSlides = slides.length;
+
+        function nextSlide() {
+            if(totalSlides > 0) {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % totalSlides;
+                slides[currentIndex].classList.add('active');
+            }
+        }
+
+        // 每隔 3.5 秒自動切換下一張相片
+        setInterval(nextSlide, 3500);
+    </script>
+
+</body>
+</html>
