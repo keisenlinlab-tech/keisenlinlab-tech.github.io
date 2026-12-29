@@ -1,3 +1,4 @@
+GitHub_20261229.html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -198,6 +199,40 @@
             text-align: justify;
         }
 
+        /* YouTube 影片嵌入框 */
+        .video-block {
+            margin-top: 16px;
+            background-color: #0b0e13;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .video-caption {
+            font-size: 0.82rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         /* 19張相片輪播展示區與浮水印設定 */
         .slideshow-container {
             position: relative;
@@ -206,7 +241,7 @@
             border-radius: 6px;
             overflow: hidden;
             border: 1px solid var(--border-color);
-            margin-top: 15px;
+            margin-top: 16px;
             background-color: #000;
         }
 
@@ -366,7 +401,7 @@
         </div>
     </div>
 
-    <!-- 2. CLASS 40：實體載體、PoC 實證與 19 張相片輪播 -->
+    <!-- 2. CLASS 40：實體載體、PoC 實證、雙影片與 19 張相片跑馬燈 -->
     <div class="section-card">
         <span class="class-badge">CLASS 40</span>
         <h2 class="section-title">硬體組裝與客製化加工服務 | 實體載體與 PoC 實證</h2>
@@ -394,6 +429,20 @@
                         • <strong>純物理模擬音效（無音效晶片、無喇叭）</strong>：完全不使用任何音效晶片或喇叭，純粹以 Arduino PWM 信號直接驅動 DC 馬達共振，模擬三相交流 VVVF 變頻變壓聲浪。<br>
                         • <strong>雙 PWM 多工複用</strong>：原需三隻腳位的聲學馬達，現僅用兩隻 PWM 腳位即同時實現「模擬大型重機進氣流量差分可視化」與「發聲同時將電能回收至超級電容儲存（適合學生教材）」，並保留第三隻 PWM 腳位供未來擴充。<br>
                         • <strong>極低速控制與自動補償規劃</strong>：支援兩站或多站間來回自動運轉與加減速；未來拉長軌道並增設感測器後，開啟自動補償即可修正馬達誤差，實現精準停靠月台。
+                    </div>
+                </div>
+
+                <div class="video-block">
+                    <div class="video-caption">▶ 實測影片 1／2</div>
+                    <div class="video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/f7GiB_E4bVE" title="Keisen Lin Lab 實測影片 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="video-block">
+                    <div class="video-caption">▶ 實測影片 2／2</div>
+                    <div class="video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab 實測影片 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                 </div>
 
