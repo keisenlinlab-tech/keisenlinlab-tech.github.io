@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KEISEN LIN LAB | Nゲージ自動制御・無チップVVVF音再現 PoC</title>
+    <title>KEISEN LIN LAB（景川工作坊）| 鉄道模型制御・回生エネルギーPoC</title>
     <style>
         :root {
             --bg-color: #0d0f12;
@@ -17,22 +17,27 @@
             --rainbow-grad: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #06b6d4, #6366f1);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.7;
             padding: 20px 15px;
-            max-width: 780px;
+            max-width: 820px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
-            padding: 24px 15px 20px;
+            padding: 30px 15px 25px 15px;
             border-bottom: 1px solid var(--border-color);
+            position: relative;
         }
 
         .rainbow-line {
@@ -40,101 +45,163 @@
             width: 100%;
             background: var(--rainbow-grad);
             border-radius: 2px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
-        .lang-nav {
-            text-align: right;
+        .lang-switch {
+            margin-bottom: 14px;
             font-size: 0.8rem;
-            margin-bottom: 12px;
         }
 
-        .lang-nav a {
+        .lang-switch a {
             color: var(--accent-cyan);
             text-decoration: none;
             border: 1px solid rgba(6, 182, 212, 0.35);
             padding: 3px 10px;
-            border-radius: 12px;
+            border-radius: 14px;
+        }
+
+        .logo-container {
+            margin-bottom: 18px;
+            display: inline-block;
         }
 
         .logo-img {
-            width: 108px;
-            height: 108px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
             display: block;
-            margin: 0 auto 14px;
+            margin: 0 auto;
         }
 
-        h1 {
-            font-size: 1.2rem;
-            color: #ffffff;
+        .logo-subtitle {
+            font-size: 1.15rem;
+            color: #e2e8f0;
+            font-weight: 700;
             letter-spacing: 1px;
             margin-bottom: 6px;
         }
 
-        .subtitle {
+        .tagline-jp {
             font-size: 0.88rem;
             color: var(--accent-gold);
-            margin-bottom: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
         }
 
-        .patent-badge {
+        .tagline-slogan {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+        }
+
+        .patent-banner {
             display: inline-block;
-            padding: 5px 14px;
+            margin-top: 16px;
+            padding: 6px 14px;
             background-color: rgba(16, 185, 129, 0.12);
             border: 1px solid rgba(16, 185, 129, 0.4);
             border-radius: 20px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: var(--accent-green);
             font-weight: 600;
+            letter-spacing: 0.4px;
         }
 
-        .card {
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 1.4px;
+        }
+
+        .section-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 20px;
-            margin-top: 22px;
+            padding: 22px;
+            margin-top: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
-        .card h2 {
-            font-size: 1.08rem;
-            color: var(--accent-gold);
-            margin-bottom: 12px;
-            border-left: 3px solid var(--accent-gold);
-            padding-left: 10px;
-        }
-
-        .card p {
-            font-size: 0.88rem;
-            color: #cbd5e1;
-            margin-bottom: 12px;
-            text-align: justify;
-        }
-
-        .point-list {
-            list-style: none;
-            margin-top: 8px;
-        }
-
-        .point-list li {
-            font-size: 0.87rem;
-            color: #e2e8f0;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-            background-color: #11161f;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-        }
-
-        .point-list strong {
+        .class-badge {
+            display: inline-block;
+            background-color: rgba(6, 182, 212, 0.15);
             color: var(--accent-cyan);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.22rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .feature-item {
+            margin-bottom: 14px;
+            padding-left: 12px;
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .feature-detail {
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+
+        .story-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 14px;
+        }
+
+        .story-title {
+            font-size: 0.92rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .story-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.75;
         }
 
         .video-block {
-            margin-top: 14px;
+            margin-top: 16px;
             background-color: #0b0e13;
             border: 1px solid var(--border-color);
             border-radius: 6px;
@@ -142,7 +209,7 @@
         }
 
         .video-caption {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             color: var(--accent-cyan);
             font-weight: 600;
             margin-bottom: 8px;
@@ -159,138 +226,304 @@
 
         .video-frame iframe {
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             border: 0;
         }
 
-        .cap-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
+        .shorts-wrap {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
         }
 
-        .cap-card {
-            background-color: #11161f;
-            border: 1px solid var(--border-color);
+        .shorts-caption {
+            font-size: 0.84rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .shorts-frame {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 9 / 16;
+            margin: 0 auto;
             border-radius: 6px;
             overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #000;
         }
 
-        .cap-card img {
+        .shorts-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 190px;
-            object-fit: cover;
-            display: block;
+            height: 100%;
+            border: 0;
         }
 
-        .cap-label {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            padding: 6px 8px;
-            text-align: center;
-        }
-
-        .note-box {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            background-color: rgba(245, 158, 11, 0.05);
-            border: 1px solid rgba(245, 158, 11, 0.25);
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
             border-radius: 6px;
-            padding: 12px;
-            margin-top: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 16px;
+            background-color: #000;
         }
 
-        footer {
-            text-align: center;
-            margin-top: 28px;
-            padding: 20px 10px;
-            border-top: 1px solid var(--border-color);
+        .slide-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide-img.active {
+            opacity: 1;
+        }
+
+        .watermark-overlay {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.55);
+            color: rgba(255, 255, 255, 0.78);
+            padding: 5px 10px;
             font-size: 0.8rem;
-            color: var(--text-muted);
+            font-weight: 600;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 10;
+            letter-spacing: 1px;
         }
 
-        footer a {
+        .footer-box {
+            background: linear-gradient(180deg, rgba(22,26,34,0) 0%, rgba(22,26,34,1) 100%);
+            border-top: 1px solid var(--border-color);
+            padding: 24px 15px;
+            margin-top: 32px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .licensing-box {
+            background-color: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .licensing-title {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .licensing-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .contact-box {
+            background-color: #000000;
+            border: 1px solid var(--border-color);
+            padding: 14px 18px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .contact-email {
             color: #ffffff;
             text-decoration: none;
             font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .ip-notice {
+            font-size: 0.76rem;
+            color: #64748b;
+            line-height: 1.6;
         }
     </style>
 </head>
 <body>
 
-    <div class="lang-nav">
-        <a href="index.html">繁體中文 総合ページへ →</a>
-    </div>
-
     <header>
         <div class="rainbow-line"></div>
-        <img src="logo.jpg" alt="KEISEN LIN LAB Logo" class="logo-img">
-        <h1>KEISEN LIN LAB（景川工作坊）</h1>
-        <div class="subtitle">Nゲージ省スペース往復制御・無チップVVVF音再現 PoC 要約</div>
-        <div class="patent-badge">台湾実用新案特許取得：TW M690168 U（発明特許出願中）</div>
+        <div class="lang-switch">
+            <a href="index.html">中文版（index.html）へ戻る</a>
+        </div>
+        <div class="logo-container">
+            <img src="logo.jpg" alt="KEISEN LIN LAB Logo" class="logo-img">
+        </div>
+        <div class="logo-subtitle">KEISEN LIN LAB（景川工作坊）</div>
+        <div class="tagline-jp">電気・風・音・エネルギー工房</div>
+        <div class="tagline-slogan">未来をつくる、小さな技術。</div>
+
+        <div class="patent-banner">
+            ✓ 台湾実用新案登録済：TW M690168 U（発明特許出願中・国際優先権期間内）
+        </div>
+
+        <div class="categories">
+            <span>RAILWAY POC</span> •
+            <span>W-SYSTEM</span> •
+            <span>LICENSING</span>
+        </div>
     </header>
 
-    <div class="card">
-        <h2>1. 背景：25年前の「細長い空間での往復運転」から2026年へ</h2>
-        <p>
-            日本での留学・勤務経験を持つ元エンジニアの林 景川（Keisen Lin）です。日頃よりKATO / TOMIX規格のNゲージ車両・レールを愛用しております。
+    <!-- 1. コア技術・特許アーキテクチャ -->
+    <div class="section-card">
+        <span class="class-badge">CORE ARCHITECTURE</span>
+        <h2 class="section-title">センサレス多出力クローズドループ制御 | W-System（Aシステム／Bシステム）</h2>
+        <p class="section-desc">
+            日本でのFAE実務検証を背景とした組込み制御アーキテクチャです。回転体自身のフィードバックと履歴バッファ（History Buffer）を組み合わせ、<strong>W-System</strong>（<strong>Aシステム</strong>：音響駆動・共振制御、<strong>Bシステム</strong>：回生エネルギー蓄電・スマート調度）として統合しています。本構成は<strong>台湾実用新案第 TW M690168 U 号</strong>（公告日：2026年11月21日）として登録済みであり、同日（2026年9月11日）付で台湾発明特許を出願しています。
         </p>
-        <p>
-            25年前、台湾初の鉄道模型自動制御装置に関する実用新案特許（公告第516456号）を取得した原点は、日本の住宅事情における<strong>「レイアウトを片付けなくてよい環境」</strong>への課題意識でした。周回スペースを必要とせず、<strong>細長い直線空間での自動往復・駅停車</strong>を実現するために、当時は筐体・基板・書き込み器まで手作りし、Printer Port / RS232 経由で MAX+plus II（Verilog / CPLD）を開発・検証しておりました。
-        </p>
-        <p>
-            2025年夏、AIとの協働で当時のVerilogロジックをArduinoへ移植したところ<strong>一発で動作を再現</strong>。USBおよびスマートフォン（OTG）からのパラメータ制御が可能となり、その後の改良を経て2026年に新構成の閉ループ制御システム特許（<strong>TW M690168 U</strong>）を取得いたしました。
-        </p>
+
+        <div class="feature-item">
+            <div class="feature-title">① Nゲージ車両制御への適用イメージ</div>
+            <div class="feature-detail">
+                限られた設置スペースでも自動往復・加減速・駅停車を再現する制御系を想定。将来的なセンサ追加と自動補正により、低速域での停止精度向上や保守性改善につなげられます。
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-title">② 音響駆動のPWM多重化とBシステム回生調度</div>
+            <div class="feature-detail">
+                専用音源ICやスピーカを用いず、Arduino PWMによるDCモータ共振でVVVF風サウンドを模擬。回生分はスーパーキャパシタへ蓄電し、Bシステムがエンブレム照明や低消費電力負荷への供給可否、および商用電源との切替余裕を判定します。
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-title">③ 鉄道模型以外の拡張領域</div>
+            <div class="feature-detail">
+                特許明細書ベースで、空調（HVAC）、産業設備、モビリティ熱管理、マイクログリッド、医療・農業向け流体モニタリングなどへ横展開可能なモジュール設計としています。
+            </div>
+        </div>
     </div>
 
-    <div class="card">
-        <h2>2. 鉄道模型向け PoC の主な特徴</h2>
-        <ul class="point-list">
-            <li><strong>専用サウンドチップ・スピーカー不要：</strong>ArduinoのPWM信号のみでDCモーター自体を共振させ、VVVFインバーター風の加減速サウンドを物理的に再現します。</li>
-            <li><strong>省スペース往復・極低速制御：</strong>2駅または複数駅間の自動往復運転に対応。将来の長距離レイアウトではセンサー追加による自動誤差補正で、精密なホーム停車を想定しています。</li>
-            <li><strong>回生エネルギー活用・W-Brain調度：</strong>駆動・発声と同時に得られる回生電力をスーパーキャパシタへ蓄電し、B脳側で低消費電力負荷（エンブレム照明等）への供給可否と商用電源とのスマート調度を判断します。</li>
-        </ul>
-    </div>
+    <!-- 2. PoC実証・動画・Shorts・19枚スライド -->
+    <div class="section-card">
+        <span class="class-badge">POC &amp; DEMONSTRATION</span>
+        <h2 class="section-title">実機PoC検証（動画1・動画2・回生Shorts・19枚ギャラリー）</h2>
+        <p class="section-desc">
+            試作機における制御動作、回生蓄電の挙動、およびレイアウト／モジュール構成の検証記録です（公開仕様に基づく概要提示であり、非公開ソースコードや詳細回路図は含みません）。
+        </p>
 
-    <div class="card">
-        <h2>3. 実機 PoC 動画・スーパーキャパシタ蓄電実測</h2>
-
-        <div class="video-block">
-            <div class="video-caption">▶ 実機デモ動画 1／2</div>
-            <div class="video-frame">
-                <iframe src="https://www.youtube-nocookie.com/embed/f7GiB_E4bVE" title="Keisen Lin Lab PoC Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="story-box">
+            <div class="story-title">🚂 25年の開発経緯：CPLD手作業からAI協働・TW M690168 Uへ</div>
+            <div class="story-text">
+                25年前、台湾初の鉄道模型自動制御装置に関する実用新案（公告第516456号）を出願して以来、省スペース環境での自動折返運転を軸に検証を続けてきました。MAX+plus IIによるVerilog開発から、2025年以降はAI協働によるArduino化・USB/OTG経由のパラメータ調整へと進化し、現行のW-System構成およびPoC群へ到達しています。
             </div>
         </div>
 
         <div class="video-block">
-            <div class="video-caption">▶ 実機デモ動画 2／2</div>
+            <div class="video-caption">▶ 実測動画 1／2</div>
             <div class="video-frame">
-                <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab PoC Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube-nocookie.com/embed/f7GiB_E4bVE" title="Keisen Lin Lab 実測動画 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <div class="cap-grid">
-                <div class="cap-card">
-                    <img src="cap1.jpg" alt="スーパーキャパシタ充電前段">
-                    <div class="cap-label">回生前段：発電・蓄電および状態計測中</div>
-                </div>
-                <div class="cap-card">
-                    <img src="cap2.jpg" alt="スーパーキャパシタ電圧上昇">
-                    <div class="cap-label">回生後段：電圧上昇・低消費電力負荷への調度余裕評価</div>
+        </div>
+
+        <div class="video-block">
+            <div class="video-caption">▶ 実測動画 2／2</div>
+            <div class="video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab 実測動画 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="shorts-wrap">
+                <div class="shorts-caption">▶ Bシステム・スーパーキャパシタ回生＆電圧推移（YouTube Shorts）</div>
+                <div class="shorts-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/StqEU-XYAfU" title="Keisen Lin Lab Bシステム回生実測 Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
 
-        <div class="note-box">
-            ※本ページは公開済みの特許情報および基礎的なPoC紹介のみを掲載しており、未公開のソースコードや機密回路情報は含まれておりません。同一の閉ループ制御アーキテクチャは流体感知・風量可視化等の分野にも応用検討中ですが、本ページでは鉄道模型関連の要素に絞ってまとめております。
+        <div class="slideshow-container" oncontextmenu="return false;" ondragstart="return false;">
+            <img src="photo1.jpg" alt="PoC 01" class="slide-img active">
+            <img src="photo2.jpg" alt="PoC 02" class="slide-img">
+            <img src="photo3.jpg" alt="PoC 03" class="slide-img">
+            <img src="photo4.jpg" alt="PoC 04" class="slide-img">
+            <img src="photo5.jpg" alt="PoC 05" class="slide-img">
+            <img src="photo6.jpg" alt="PoC 06" class="slide-img">
+            <img src="photo7.jpg" alt="PoC 07" class="slide-img">
+            <img src="photo8.jpg" alt="PoC 08" class="slide-img">
+            <img src="photo9.jpg" alt="PoC 09" class="slide-img">
+            <img src="photo10.jpg" alt="PoC 10" class="slide-img">
+            <img src="photo11.jpg" alt="PoC 11" class="slide-img">
+            <img src="photo12.jpg" alt="PoC 12" class="slide-img">
+            <img src="photo13.jpg" alt="PoC 13" class="slide-img">
+            <img src="photo14.jpg" alt="PoC 14" class="slide-img">
+            <img src="photo15.jpg" alt="PoC 15" class="slide-img">
+            <img src="photo16.jpg" alt="PoC 16" class="slide-img">
+            <img src="photo17.jpg" alt="PoC 17" class="slide-img">
+            <img src="photo18.jpg" alt="PoC 18" class="slide-img">
+            <img src="photo19.jpg" alt="PoC 19" class="slide-img">
+            <div class="watermark-overlay">KEISEN LIN LAB / TW M690168 U</div>
         </div>
     </div>
 
-    <footer>
-        技術的なディスカッションや実機デモに関するご連絡：<br>
-        <a href="mailto:keisenlinlab@gmail.com">keisenlinlab@gmail.com</a><br><br>
-        © 2026 KEISEN LIN LAB. ALL RIGHTS RESERVED. | TW M690168 U
-    </footer>
+    <!-- 3. 技術ブリーフィング・連携窓口 -->
+    <div class="section-card">
+        <span class="class-badge">TECHNICAL BRIEFING</span>
+        <h2 class="section-title">技術説明・共同検証・現地ブリーフィング</h2>
+        <p class="section-desc">
+            KATO・TOMIXをはじめとする鉄道模型・制御機器メーカー様向けに、公開仕様および実機PoCをベースとした技術説明・共同検証のご相談を受け付けています。
+        </p>
+        <div class="feature-item">
+            <div class="feature-title">日英中／技術文脈での直接対話</div>
+            <div class="feature-detail">RD・FAE実務および日本語教育経験を活かし、仕様すり合わせからプロトタイプ評価まで円滑に対応します。</div>
+        </div>
+    </div>
 
+    <div class="footer-box">
+        <div class="licensing-box">
+            <div class="licensing-title">💡 戦略提携・技術ライセンスに関するご案内</div>
+            <div class="licensing-text">
+                本コア制御アーキテクチャは<strong>台湾実用新案第 TW M690168 U 号</strong>（公告日：2026年11月21日）として登録済みであり、同日（2026年9月11日）付の台湾発明特許出願および国際優先権期間下にて、日本を含む海外展開・共同検証・ライセンス協議を検討しています。<br>
+                <em>※本ページは公開明細書および基礎PoCの概要であり、未公開のソースコードや機密設計情報は含みません。</em>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            ✉️ <a href="mailto:keisenlinlab@gmail.com" class="contact-email">keisenlinlab@gmail.com</a>
+        </div>
+
+        <div class="ip-notice">
+            © 2026 KEISEN LIN LAB. ALL RIGHTS RESERVED.<br>
+            Patent TW M690168 U | 景川工作坊
+        </div>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slideshow-container .slide-img');
+        const totalSlides = slides.length;
+
+        function nextSlide() {
+            if (totalSlides > 0) {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % totalSlides;
+                slides[currentIndex].classList.add('active');
+            }
+        }
+
+        setInterval(nextSlide, 3500);
+    </script>
 </body>
 </html>
