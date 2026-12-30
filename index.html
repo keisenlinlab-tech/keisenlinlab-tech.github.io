@@ -225,33 +225,40 @@
             border: 0;
         }
 
-        /* 超級電容實測對照圖 */
-        .cap-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
+        /* Shorts 直式實測影片框 */
+        .shorts-wrap {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
         }
 
-        .cap-card {
-            background-color: #11161f;
-            border: 1px solid var(--border-color);
+        .shorts-caption {
+            font-size: 0.82rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .shorts-frame {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 9 / 16;
+            margin: 0 auto;
             border-radius: 6px;
             overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #000;
         }
 
-        .cap-card img {
+        .shorts-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 210px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .cap-label {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            padding: 6px 8px;
-            text-align: center;
+            height: 100%;
+            border: 0;
         }
 
         /* 19張相片輪播展示區與浮水印設定 */
@@ -303,20 +310,6 @@
             margin-top: 35px;
             text-align: center;
             border-radius: 8px;
-        }
-
-        .philosophy-title {
-            font-size: 1rem;
-            color: var(--accent-gold);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .philosophy-text {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 20px;
         }
 
         .licensing-box {
@@ -392,7 +385,7 @@
     <div class="section-card">
         <span class="class-badge">CLASS 42</span>
         <h2 class="section-title">流體感知架構與嵌入式系統研發 | 無感測器多輸出閉環控制</h2>
-        <p class="section-desc">承襲日本嚴謹的工程開發思維（FAE 實務驗證），專注於非接觸式流體感知架構、動態時間差分演算與高穩定度韌體設計（搭載 W-Brain 雙迴路核心架構：A腦聲學動能驅動與 B腦回收綠能智慧調度）。本核心技術已獲准<strong>中華民國台灣新型專利第 TW M690168 U 號</strong>（公告日：2026年11月21日），並於同日（2026年9月11日）提出台灣發明專利申請，目前處於國際優先權期間內。</p>
+        <p class="section-desc">承襲日本嚴謹的工程開發思維（FAE 實務驗證），專注於非接觸式流體感知架構、動態時間差分演算與高穩定度韌體設計（搭載 W-System 雙迴路核心架構：A系統聲學動能驅動與 B系統回收綠能智慧調度）。本核心技術已獲准<strong>中華民國台灣新型專利第 TW M690168 U 號</strong>（公告日：2026年11月21日），並於同日（2026年9月11日）提出台灣發明專利申請，目前處於國際優先權期間內。</p>
         
         <div class="feature-item">
             <div class="feature-title">① 非接觸式流體動能狀態感知研究</div>
@@ -401,7 +394,7 @@
         
         <div class="feature-item">
             <div class="feature-title">② 動態時間差分與歷史緩衝防呆韌體</div>
-            <div class="feature-detail">導入 History Buffer（歷史資料緩衝器）與延遲重播模組，結合動態差分比對技術與 W-Brain 雙迴路架構（A腦動能驅動與 B腦回收綠能之超級電容動態調度）。聲學馬達回收的綠能先儲存於超級電容，由 B腦智慧判斷可用電量是否足以驅動商標徽章、指示燈或感測節點等低耗電場景，並在市電與綠能之間執行智慧調度與安全切換，兼顧異常安全停止、雜訊濾除與微電網穩定。</div>
+            <div class="feature-detail">導入 History Buffer（歷史資料緩衝器）與延遲重播模組，結合動態差分比對技術與 W-System 雙迴路架構（A系統動能驅動與 B系統回收綠能之超級電容動態調度）。聲學馬達回收的綠能先儲存於超級電容，由 B系統智慧判斷可用電量是否足以驅動商標徽章、指示燈或感測節點等低耗電場景，並在市電與綠能之間執行智慧調度與安全切換，兼顧異常安全停止、雜訊濾除與微電網穩定。</div>
         </div>
         
         <div class="feature-item">
@@ -421,7 +414,7 @@
         </div>
     </div>
 
-    <!-- 2. CLASS 40：實體載體、PoC 實證、雙影片、超級電容實測圖與 19 張相片跑馬燈 -->
+    <!-- 2. CLASS 40：實體載體、PoC 實證、雙影片、超級電容實測短片與 19 張相片跑馬燈 -->
     <div class="section-card">
         <span class="class-badge">CLASS 40</span>
         <h2 class="section-title">硬體組裝與客製化加工服務 | 實體載體與 PoC 實證</h2>
@@ -448,7 +441,7 @@
                         25 年前，台灣第一個鐵道模型自動控制裝置的新型專利（公告號第 516456 號）即為創辦人親自申請。當時的起點很單純：在日本留學與工作期間，看見許多 N 軌玩家受限於住宅空間，最大的痛點不是買不起車，而是<strong>「沒有一塊不用收板子的地板」</strong>，因此特別強調<strong>「細長空間內的自動來回折返」</strong>。當時從外殼、系統板到燒錄器全都手工製作，使用 MAX+plus II 撰寫 Verilog 驗證除錯，還得透過電腦的 Printer Port 與 RS232 連線燒錄，那份硬派的繁瑣，只有經歷過的工程師才會懂。<br><br>
                         <strong>2025 年夏天，一個意外的轉折</strong>：在一位加拿大鄰居 M 大姐與前 D 公司資深同事的提醒下，開始嘗試 AI 協作，將 25 年前親手寫的 Verilog 交給 AI 轉譯為 Arduino 程式。沒想到<strong>一次就轉檔成功</strong>——原先的手工鐵道模型自動控制器不需原本的 CPLD，就能重現列車來回加速、減速、靠站停等與換向出發，更能直接透過 USB 與 <strong>Arduino IDE</strong> 快速維護，甚至用手機接上 <strong>OTG 線</strong>即時下達指令與參數。從那一刻起一路與 AI 協作改良至今，最終取得全新架構的<strong>台灣新型專利 TW M690168 U</strong>，並完成多項概念實證（PoC）：<br><br>
                         • <strong>純物理模擬音效（無音效晶片、無喇叭）</strong>：完全不使用任何音效晶片或喇叭，純粹以 Arduino PWM 信號直接驅動 DC 馬達共振，模擬三相交流 VVVF 變頻變壓聲浪。<br>
-                        • <strong>雙 PWM 多工複用與 B腦綠能調度</strong>：原需三隻腳位的聲學馬達，現僅用兩隻 PWM 腳位即同時實現「模擬大型重機進氣流量差分可視化」與「發聲同時將電能回收至超級電容」，再交由 B腦智慧判斷是否供應商標等低耗電場景，並與市電之間做智慧調度（保留第三隻 PWM 腳位供未來擴充）。<br>
+                        • <strong>雙 PWM 多工複用與 B系統綠能調度</strong>：原需三隻腳位的聲學馬達，現僅用兩隻 PWM 腳位即同時實現「模擬大型重機進氣流量差分可視化」與「發聲同時將電能回收至超級電容」，再交由 B系統智慧判斷是否供應商標等低耗電場景，並與市電之間做智慧調度（保留第三隻 PWM 腳位供未來擴充）。<br>
                         • <strong>極低速控制與自動補償規劃</strong>：支援兩站或多站間來回自動運轉與加減速；未來拉長軌道並增設感測器後，開啟自動補償即可修正馬達誤差，實現精準停靠月台。
                     </div>
                 </div>
@@ -465,14 +458,10 @@
                     <div class="video-frame">
                         <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab 實測影片 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
-                    <div class="cap-grid">
-                        <div class="cap-card">
-                            <img src="cap1.jpg" alt="聲學馬達能量回收至超級電容 實測圖 1">
-                            <div class="cap-label">B腦回收前段：聲學馬達動能轉電能，超級電容充電與狀態量測中</div>
-                        </div>
-                        <div class="cap-card">
-                            <img src="cap2.jpg" alt="聲學馬達能量回收至超級電容 實測圖 2">
-                            <div class="cap-label">B腦調度後段：超級電容電壓攀升，評估低耗電負載與市電切換餘裕</div>
+                    <div class="shorts-wrap">
+                        <div class="shorts-caption">▶ B系統超級電容回生與電壓變化實測短片（Shorts）</div>
+                        <div class="shorts-frame">
+                            <iframe src="https://www.youtube-nocookie.com/embed/StqEU-XYAfU" title="Keisen Lin Lab B系統超級電容回生實測 Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         </div>
                     </div>
                 </div>
@@ -528,11 +517,6 @@
     </div>
 
     <div class="brand-philosophy">
-        <div class="philosophy-title">景川工作坊的品牌堅持與合作聲明</div>
-        <p class="philosophy-text">
-            我們深信，真正的科技應與環境、文化共鳴。不論是專注於軟硬體研發，還是結合日本 FAE 經驗與札實日文文法的專業教育導覽，景川工作坊皆提供符合智慧財產權與國家法規的高標準服務。
-        </p>
-
         <div class="licensing-box">
             <div class="licensing-title">💡 戰略合作與技術授權聲明</div>
             <div class="licensing-text">
