@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEISEN LIN LAB | Nゲージ自動制御・無チップVVVF音再現 PoC</title>
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --card-bg: #161a22;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-gold: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --border-color: #272f3d;
+            --rainbow-grad: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #06b6d4, #6366f1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px 15px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 24px 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rainbow-line {
+            height: 4px;
+            width: 100%;
+            background: var(--rainbow-grad);
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        .lang-nav {
+            text-align: right;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .lang-nav a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .logo-img {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+            display: block;
+            margin: 0 auto 14px;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 0.88rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .patent-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            background-color: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 20px;
+            font-size: 0.78rem;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 22px;
+        }
+
+        .card h2 {
+            font-size: 1.08rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 10px;
+        }
+
+        .card p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .point-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .point-list li {
+            font-size: 0.87rem;
+            color: #e2e8f0;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background-color: #11161f;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .point-list strong {
+            color: var(--accent-cyan);
+        }
+
+        .video-block {
+            margin-top: 14px;
+            background-color: #0b0e13;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .video-caption {
+            font-size: 0.82rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+
+        .cap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .cap-card {
+            background-color: #11161f;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .cap-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cap-label {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .note-box {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background-color: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding: 20px 10px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-nav">
+        <a href="index.html">繁體中文 総合ページへ →</a>
+    </div>
+
+    <header>
+        <div class="rainbow-line"></div>
+        <img src="logo.jpg" alt="KEISEN LIN LAB Logo" class="logo-img">
+        <h1>KEISEN LIN LAB（景川工作坊）</h1>
+        <div class="subtitle">Nゲージ省スペース往復制御・無チップVVVF音再現 PoC 要約</div>
+        <div class="patent-badge">台湾実用新案特許取得：TW M690168 U（発明特許出願中）</div>
+    </header>
+
+    <div class="card">
+        <h2>1. 背景：25年前の「細長い空間での往復運転」から2026年へ</h2>
+        <p>
+            日本での留学・勤務経験を持つ元エンジニアの林 景川（Keisen Lin）です。日頃よりKATO / TOMIX規格のNゲージ車両・レールを愛用しております。
+        </p>
+        <p>
+            25年前、台湾初の鉄道模型自動制御装置に関する実用新案特許（公告第516456号）を取得した原点は、日本の住宅事情における<strong>「レイアウトを片付けなくてよい環境」</strong>への課題意識でした。周回スペースを必要とせず、<strong>細長い直線空間での自動往復・駅停車</strong>を実現するために、当時は筐体・基板・書き込み器まで手作りし、Printer Port / RS232 経由で MAX+plus II（Verilog / CPLD）を開発・検証しておりました。
+        </p>
+        <p>
+            2025年夏、AIとの協働で当時のVerilogロジックをArduinoへ移植したところ<strong>一発で動作を再現</strong>。USBおよびスマートフォン（OTG）からのパラメータ制御が可能となり、その後の改良を経て2026年に新構成の閉ループ制御システム特許（<strong>TW M690168 U</strong>）を取得いたしました。
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>2. 鉄道模型向け PoC の主な特徴</h2>
+        <ul class="point-list">
+            <li><strong>専用サウンドチップ・スピーカー不要：</strong>ArduinoのPWM信号のみでDCモーター自体を共振させ、VVVFインバーター風の加減速サウンドを物理的に再現します。</li>
+            <li><strong>省スペース往復・極低速制御：</strong>2駅または複数駅間の自動往復運転に対応。将来の長距離レイアウトではセンサー追加による自動誤差補正で、精密なホーム停車を想定しています。</li>
+            <li><strong>回生エネルギー活用・W-Brain調度：</strong>駆動・発声と同時に得られる回生電力をスーパーキャパシタへ蓄電し、B脳側で低消費電力負荷（エンブレム照明等）への供給可否と商用電源とのスマート調度を判断します。</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>3. 実機 PoC 動画・スーパーキャパシタ蓄電実測</h2>
+
+        <div class="video-block">
+            <div class="video-caption">▶ 実機デモ動画 1／2</div>
+            <div class="video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/f7GiB_E4bVE" title="Keisen Lin Lab PoC Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="video-block">
+            <div class="video-caption">▶ 実機デモ動画 2／2</div>
+            <div class="video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab PoC Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="cap-grid">
+                <div class="cap-card">
+                    <img src="cap1.jpg" alt="スーパーキャパシタ充電前段">
+                    <div class="cap-label">回生前段：発電・蓄電および状態計測中</div>
+                </div>
+                <div class="cap-card">
+                    <img src="cap2.jpg" alt="スーパーキャパシタ電圧上昇">
+                    <div class="cap-label">回生後段：電圧上昇・低消費電力負荷への調度余裕評価</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="note-box">
+            ※本ページは公開済みの特許情報および基礎的なPoC紹介のみを掲載しており、未公開のソースコードや機密回路情報は含まれておりません。同一の閉ループ制御アーキテクチャは流体感知・風量可視化等の分野にも応用検討中ですが、本ページでは鉄道模型関連の要素に絞ってまとめております。
+        </div>
+    </div>
+
+    <footer>
+        技術的なディスカッションや実機デモに関するご連絡：<br>
+        <a href="mailto:keisenlinlab@gmail.com">keisenlinlab@gmail.com</a><br><br>
+        © 2026 KEISEN LIN LAB. ALL RIGHTS RESERVED. | TW M690168 U
+    </footer>
+
+</body>
+</html>
