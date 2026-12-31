@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KEISEN LIN LAB（景川工作坊）| 鉄道模型制御・回生エネルギーPoC</title>
+    <title>KEISEN LIN LAB | Nゲージ自動制御・回生エネルギー PoC</title>
     <style>
         :root {
             --bg-color: #0d0f12;
@@ -24,7 +24,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.7;
@@ -37,7 +37,6 @@
             text-align: center;
             padding: 30px 15px 25px 15px;
             border-bottom: 1px solid var(--border-color);
-            position: relative;
         }
 
         .rainbow-line {
@@ -49,6 +48,10 @@
         }
 
         .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
             margin-bottom: 14px;
             font-size: 0.8rem;
         }
@@ -57,8 +60,9 @@
             color: var(--accent-cyan);
             text-decoration: none;
             border: 1px solid rgba(6, 182, 212, 0.35);
-            padding: 3px 10px;
+            padding: 3px 12px;
             border-radius: 14px;
+            white-space: nowrap;
         }
 
         .logo-container {
@@ -81,14 +85,14 @@
             font-size: 1.15rem;
             color: #e2e8f0;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             margin-bottom: 6px;
         }
 
         .tagline-jp {
             font-size: 0.88rem;
             color: var(--accent-gold);
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             margin-bottom: 6px;
         }
 
@@ -96,7 +100,6 @@
             font-size: 1rem;
             color: #ffffff;
             font-weight: 500;
-            letter-spacing: 0.8px;
         }
 
         .patent-banner {
@@ -109,7 +112,6 @@
             font-size: 0.8rem;
             color: var(--accent-green);
             font-weight: 600;
-            letter-spacing: 0.4px;
         }
 
         .categories {
@@ -120,7 +122,7 @@
             font-size: 0.8rem;
             color: var(--accent-gold);
             font-weight: 600;
-            letter-spacing: 1.4px;
+            letter-spacing: 1.2px;
         }
 
         .section-card {
@@ -197,7 +199,7 @@
         .story-text {
             font-size: 0.85rem;
             color: var(--text-muted);
-            line-height: 1.75;
+            line-height: 1.7;
         }
 
         .video-block {
@@ -368,89 +370,89 @@
     <header>
         <div class="rainbow-line"></div>
         <div class="lang-switch">
-            <a href="index.html">中文版（index.html）へ戻る</a>
-            <a href="en-rail.html">English (en-rail.html)</a>
+            <a href="index.html">中文</a>
+            <a href="en-rail.html">English</a>
         </div>
         <div class="logo-container">
             <img src="logo.jpg" alt="KEISEN LIN LAB Logo" class="logo-img">
         </div>
-        <div class="logo-subtitle">KEISEN LIN LAB（景川工作坊）</div>
+        <div class="logo-subtitle">KEISEN LIN LAB 景川工作坊</div>
         <div class="tagline-jp">電気・風・音・エネルギー工房</div>
         <div class="tagline-slogan">未来をつくる、小さな技術。</div>
 
         <div class="patent-banner">
-            ✓ 台湾実用新案登録済：TW M690168 U（関連台湾発明特許出願中）
+            ✓ 台湾実用新案登録：TW M690168 U（関連台湾特許出願中）
         </div>
 
         <div class="categories">
-            <span>RAILWAY POC</span> •
-            <span>W-SYSTEM</span> •
-            <span>LICENSING</span>
+            <span>RESEARCH</span> •
+            <span>ENGINEERING</span> •
+            <span>EDUCATION</span>
         </div>
     </header>
 
-    <!-- 1. コア技術・特許アーキテクチャ -->
+    <!-- 1. コア構成 -->
     <div class="section-card">
         <span class="class-badge">CORE ARCHITECTURE</span>
-        <h2 class="section-title">センサレス多出力クローズドループ制御 | W-System（Aシステム／Bシステム）</h2>
+        <h2 class="section-title">センサーレス多出力閉ループ制御 | W-System（A系統・B系統）</h2>
         <p class="section-desc">
-            日本でのFAE実務検証を背景とした組込み制御アーキテクチャです。回転体自身のフィードバックと履歴バッファ（History Buffer）を組み合わせ、<strong>W-System</strong>（<strong>Aシステム</strong>：音響駆動・共振制御、<strong>Bシステム</strong>：回生エネルギー蓄電・スマート調度）として統合しています。本構成は<strong>台湾実用新案第 TW M690168 U 号</strong>（公告日：2026年11月21日）として登録済みです。また、2026年9月11日付で関連する台湾発明特許を出願しています。
+            FAE現場検証に基づく組込み制御アーキテクチャです。回転フィードバックと履歴バッファを統合した<strong>W-System</strong>（<strong>A系統</strong>：音響共振駆動、<strong>B系統</strong>：回生エネルギー蓄電・スマート制御）を搭載しています。<strong>台湾実用新案 TW M690168 U</strong>（公告日：2026年11月21日）を取得済みで、関連する台湾特許を2026年9月11日に出願済みです。
         </p>
 
         <div class="feature-item">
-            <div class="feature-title">① Nゲージ車両制御への適用イメージ</div>
+            <div class="feature-title">1. Nゲージ往復運転・駅停車制御コンセプト</div>
             <div class="feature-detail">
-                限られた設置スペースでも自動往復・加減速・駅停車を再現する制御系を想定。将来的なセンサ追加と自動補正により、低速域での停止精度向上や保守性改善につなげられます。
+                省スペース環境での自動加減速・往復運転および駅停車を想定し、将来的なセンサー補助補正による低速再現性の向上を視野に入れています。
             </div>
         </div>
 
         <div class="feature-item">
-            <div class="feature-title">② 音響駆動のPWM多重化とBシステム回生調度</div>
+            <div class="feature-title">2. PWM共振駆動とB系統エネルギー制御</div>
             <div class="feature-detail">
-                専用音源ICやスピーカを用いず、Arduino PWMによるDCモータ共振でVVVF風サウンドを模擬しています。なお、「アコースティックモーター」は一般的な専門用語ではなく、当方の実験上の呼称です。実体は一般的なDCモーターであり、回転時の電気エネルギーを回収してスーパーキャパシタへ蓄電し、Bシステムがエンブレム照明や低消費電力負荷への供給可否、および商用電源との切替余裕を判定します。留学時代によく乗っていた電車のGTO-VVVFサウンドへの思い入れと、IGBT化で減りつつある音を手元で再現しながら捨てられるエネルギーを再利用できないかという発想が出発点です。
+                専用音源チップやスピーカーを使わず、ArduinoのPWM信号で通常のDCモーターを直接駆動し、VVVF風の走行音を合成します。※「アコースティックモーター」は当ラボ独自の呼称であり、業界標準用語ではありません（実体は一般的なDCモーターです）。回収した電力はスーパーキャパシタに蓄え、B系統がロゴ照明等の低消費電力負荷への供給可否や商用電源との切替を判断します。
             </div>
         </div>
 
         <div class="feature-item">
-            <div class="feature-title">③ 鉄道模型以外の拡張領域</div>
+            <div class="feature-title">3. 異業種への展開可能性</div>
             <div class="feature-detail">
-                特許明細書ベースで、空調（HVAC）、産業設備、モビリティ熱管理、マイクログリッド、医療・農業向け流体モニタリングなどへ横展開可能なモジュール設計としています。
+                鉄道模型にとどまらず、HVAC（空調）、産業設備、熱管理、マイクログリッド、流体センシングなどへの応用が可能なモジュール設計です。
             </div>
         </div>
     </div>
 
-    <!-- 2. PoC実証・動画・Shorts・19枚スライド -->
+    <!-- 2. PoC・動画・写真 -->
     <div class="section-card">
         <span class="class-badge">POC &amp; DEMONSTRATION</span>
-        <h2 class="section-title">実機PoC検証（動画1・動画2・回生Shorts・19枚ギャラリー）</h2>
+        <h2 class="section-title">実機PoC検証（動画1・2、回生ショート動画、スライド19枚）</h2>
         <p class="section-desc">
-            試作機における制御動作、回生蓄電の挙動、およびレイアウト／モジュール構成の検証記録です（公開仕様に基づく概要提示であり、非公開ソースコードや詳細回路図は含みません）。
+            公開済みの明細書内容およびプロトタイプ検証に基づくデモ概要です（非公開ソースコードや詳細回路図は含みません）。
         </p>
 
         <div class="story-box">
-            <div class="story-title">🚂 25年の開発経緯：CPLD手作業からAI協働・TW M690168 Uへ</div>
+            <div class="story-title">25年の歩み：CPLD・VerilogからAI協業Arduino・TW M690168 Uへ</div>
             <div class="story-text">
-                25年前、台湾初の鉄道模型自動制御装置に関する実用新案（公告第516456号）を出願して以来、省スペース環境での自動折返運転を軸に検証を続けてきました。MAX+plus IIによるVerilog開発から、2025年以降はAI協働によるArduino化・USB/OTG経由のパラメータ調整へと進化し、現行のW-System構成およびPoC群へ到達しています。
+                25年前に台湾初の鉄道模型自動制御装置の実用新案（公告番号516456号）を出願して以来、「細長い空間での往復運転」をテーマに、手作業のMAX+plus II・Verilog開発から、AI協業によるArduino実装・USB/OTG調整、そして現在のW-System PoCへと進化させました。
             </div>
         </div>
 
         <div class="video-block">
-            <div class="video-caption">▶ 実測動画 1／2</div>
+            <div class="video-caption">▶ 実機デモ動画 1 / 2</div>
             <div class="video-frame">
-                <iframe src="https://www.youtube-nocookie.com/embed/f7GiB_E4bVE" title="Keisen Lin Lab 実測動画 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube-nocookie.com/embed/f7GiB_E4bVE" title="Keisen Lin Lab Demo 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
         </div>
 
         <div class="video-block">
-            <div class="video-caption">▶ 実測動画 2／2</div>
+            <div class="video-caption">▶ 実機デモ動画 2 / 2</div>
             <div class="video-frame">
-                <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab 実測動画 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube-nocookie.com/embed/sOydlTP-gGw" title="Keisen Lin Lab Demo 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <div class="shorts-wrap">
-                <div class="shorts-caption">▶ Bシステム・スーパーキャパシタ回生＆電圧推移（YouTube Shorts）</div>
+                <div class="shorts-caption">▶ B系統スーパーキャパシタ回生・電圧変化テスト（Shorts）</div>
                 <div class="shorts-frame">
-                    <iframe src="https://www.youtube-nocookie.com/embed/StqEU-XYAfU" title="Keisen Lin Lab Bシステム回生実測 Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube-nocookie.com/embed/StqEU-XYAfU" title="Keisen Lin Lab B-System Regeneration Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
@@ -479,25 +481,27 @@
         </div>
     </div>
 
-    <!-- 3. 技術ブリーフィング・連携窓口 -->
+    <!-- 3. 技術説明・実地ブリーフィング -->
     <div class="section-card">
         <span class="class-badge">TECHNICAL BRIEFING</span>
-        <h2 class="section-title">技術説明・共同検証・現地ブリーフィング</h2>
+        <h2 class="section-title">技術説明・共同検証のご案内</h2>
         <p class="section-desc">
-            鉄道模型および制御機器メーカー様向けに、公開仕様および実機PoCをベースとした技術説明・共同検証のご相談を受け付けています。
+            公開仕様およびPoC実機に基づく技術ブリーフィング、共同検証、ライセンスのご相談を承っております。
         </p>
         <div class="feature-item">
-            <div class="feature-title">日英中／技術文脈での直接対話</div>
-            <div class="feature-detail">RD・FAE実務および日本語教育経験を活かし、仕様すり合わせからプロトタイプ評価まで円滑に対応します。</div>
+            <div class="feature-title">中・日・英 3言語での技術コミュニケーション・現地案内</div>
+            <div class="feature-detail">
+                RD・FAEの実務経験に加え、観光業で培った「人・物事・見どころを分かりやすく伝える解説経験」を活かし、専門的な技術仕様やPoCデモの要点もスムーズにご案内いたします。
+            </div>
         </div>
     </div>
 
     <div class="footer-box">
         <div class="licensing-box">
-            <div class="licensing-title">💡 戦略提携・技術ライセンスに関するご案内</div>
+            <div class="licensing-title">ライセンス・技術提携に関するご案内</div>
             <div class="licensing-text">
-                本コア制御アーキテクチャは<strong>台湾実用新案第 TW M690168 U 号</strong>（公告日：2026年11月21日）として登録済みです。また、2026年9月11日付で関連する台湾発明特許を出願しており、公開範囲および権利状況を確認のうえ、日本を含む海外展開・共同検証・ライセンス協議を検討しています。<br>
-                <em>※本ページは公開明細書および基礎PoCの概要であり、未公開のソースコードや機密設計情報は含みません。</em>
+                本コア制御アーキテクチャは<strong>台湾実用新案 TW M690168 U</strong>（公告日：2026年11月21日）を取得済みで、関連する台湾特許を2026年9月11日に出願済みです。海外展開・共同検証・ライセンスについては、公開範囲および権利状況を踏まえてご相談を承ります。<br>
+                <em>※本ページは概要紹介のみであり、非公開ソースコードや機密設計資料は含まれておりません。</em>
             </div>
         </div>
 
